@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة الأمن السيبراني - كيان شباب بحري</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #003366;
+            --accent-color: #28a745;
+            --warning-color: #ffc107;
+            --danger-color: #dc3545;
+            --cyber-blue: #0c2461;
+            --cyber-purple: #1e3799;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0c2461 0%, #1e3799 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .course-header {
+            background: linear-gradient(135deg, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
+            color: white;
+            padding: 70px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+        
+        .course-header::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        
+        .logo {
+            height: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .course-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .course-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .instructor-name {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .course-stats {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px auto;
+            max-width: 1000px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            border-bottom: 4px solid rgba(255,255,255,0.2);
+            justify-content: center;
+            margin-bottom: 0;
+        }
+        
+        .nav-tabs .nav-link {
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 0 8px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transform: translateY(2px);
+        }
+        
+        .course-content {
+            background: white;
+            border-radius: 30px 30px 0 0;
+            margin-top: -20px;
+            box-shadow: 0 -20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            padding: 50px 0;
+            min-height: 1200px;
+            color: #333;
+        }
+        
+        .tab-pane {
+            padding: 35px 0;
+        }
+        
+        .language-title {
+            color: var(--cyber-blue);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            text-align: center;
+            border-bottom: 4px solid var(--cyber-blue);
+            padding-bottom: 18px;
+            position: relative;
+            line-height: 1.3;
+        }
+        
+        .language-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--accent-color);
+        }
+        
+        .module-section {
+            margin-bottom: 45px;
+        }
+        
+        .module-title {
+            color: var(--cyber-blue);
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-right: 18px;
+            border-right: 5px solid var(--accent-color);
+            line-height: 1.4;
+        }
+        
+        .content-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-right: 6px solid var(--cyber-blue);
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-color), var(--cyber-blue));
+        }
+        
+        .content-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .content-card h3 {
+            color: var(--cyber-blue);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            position: relative;
+            padding-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .content-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent-color);
+        }
+        
+        .content-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .content-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+            position: relative;
+            padding-right: 30px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .content-card li:hover {
+            background: rgba(255,255,255,0.5);
+            padding-right: 35px;
+        }
+        
+        .content-card li:before {
+            content: '🛡️';
+            position: absolute;
+            right: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .content-card li:hover:before {
+            transform: scale(1.2);
+        }
+        
+        .content-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .threat-card {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-right: 6px solid var(--warning-color);
+        }
+        
+        .threat-card h3 {
+            color: #856404;
+        }
+        
+        .threat-card li:before {
+            content: '⚠️';
+        }
+        
+        .solution-card {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            border-right: 6px solid var(--accent-color);
+        }
+        
+        .solution-card h3 {
+            color: #0c5460;
+        }
+        
+        .solution-card li:before {
+            content: '✅';
+        }
+        
+        .presentation-section {
+            margin-bottom: 50px;
+        }
+        
+        .presentation-title {
+            color: var(--cyber-blue);
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .presentation-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .presentation-container:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        
+        .presentation-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .presentation-description {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+            border-right: 4px solid var(--accent-color);
+            line-height: 1.7;
+        }
+        
+        .code-example {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 22px 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            border-left: 5px solid var(--accent-color);
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .code-header {
+            background: #2d2d2d;
+            padding: 8px 18px;
+            margin: -25px -25px 18px -25px;
+            border-radius: 15px 15px 0 0;
+            color: #ccc;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .code-language {
+            color: var(--accent-color);
+        }
+        
+        .btn-enroll {
+            background: linear-gradient(135deg, var(--accent-color) 0%, #1e7e34 100%);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            border: none;
+            transition: all 0.4s ease;
+            display: block;
+            margin: 45px auto;
+            box-shadow: 0 10px 25px rgba(40,167,69,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-enroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn-enroll:hover {
+            background: linear-gradient(135deg, #1e7e34 0%, #155724 100%);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(40,167,69,0.6);
+        }
+        
+        .btn-enroll:hover::before {
+            right: 100%;
+        }
+        
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            background: linear-gradient(135deg, var(--cyber-purple) 0%, #0a1930 100%);
+            transform: translateY(-5px) scale(1.1);
+            color: white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+        
+        .progress-section {
+            background: linear-gradient(135deg, var(--cyber-blue) 0%, var(--cyber-purple) 100%);
+            color: white;
+            padding: 35px 0;
+            margin: 35px 0;
+            border-radius: 18px;
+        }
+        
+        .skill-item {
+            margin-bottom: 22px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .progress-bar {
+            background: var(--accent-color);
+            border-radius: 10px;
+        }
+        
+        .instructor-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 25px 0;
+            border: 2px solid var(--cyber-blue);
+        }
+        
+        .instructor-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--cyber-blue);
+            margin-bottom: 18px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 12px 0;
+            border-left: 4px solid var(--accent-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .tool-card h5 {
+            color: var(--cyber-blue);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .tool-card .badge {
+            font-size: 0.75rem;
+        }
+        
+        @media (max-width: 768px) {
+            .course-title {
+                font-size: 2.2rem;
+            }
+            
+            .course-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .instructor-name {
+                font-size: 1.1rem;
+            }
+            
+            .nav-tabs .nav-link {
+                padding: 12px 16px;
+                font-size: 1rem;
+            }
+            
+            .language-title {
+                font-size: 2rem;
+            }
+            
+            .module-title {
+                font-size: 1.6rem;
+            }
+            
+            .presentation-iframe {
+                height: 400px;
+            }
+            
+            .back-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .course-header {
+                padding: 50px 0 25px;
+            }
+            
+            .course-title {
+                font-size: 1.8rem;
+            }
+            
+            .presentation-iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="course-header">
+        <div class="container">
+            <img src="https://i.supaimg.com/29ffa12d-3bc4-4b8a-ab26-603ffb2cb97c.png" alt="كيان شباب بحري" class="logo">
+            <h1 class="course-title">دورة الأمن السيبراني</h1>
+            <p class="course-subtitle">احترف حماية الأنظمة والشبكات من الهجمات الإلكترونية</p>
+            <p class="instructor-name">مقدم من المهندس إبراهيم صلاح</p>
+            
+            <div class="course-stats">
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">60</span>
+                            <span class="stat-label">ساعة تدريب</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">15</span>
+                            <span class="stat-label">مشروع عملي</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">تدريب عملي</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">شهادة</span>
+                            <span class="stat-label">معتمدة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="nav nav-tabs" id="courseTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="presentations-tab" data-bs-toggle="tab" data-bs-target="#presentations" type="button" role="tab">
+                        <i class="fas fa-desktop me-2"></i>العروض التقديمية
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="basics-tab" data-bs-toggle="tab" data-bs-target="#basics" type="button" role="tab">
+                        <i class="fas fa-shield-alt me-2"></i>الأساسيات
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="networks-tab" data-bs-toggle="tab" data-bs-target="#networks" type="button" role="tab">
+                        <i class="fas fa-network-wired me-2"></i>أمن الشبكات
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications" type="button" role="tab">
+                        <i class="fas fa-code me-2"></i>أمن التطبيقات
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tools-tab" data-bs-toggle="tab" data-bs-target="#tools" type="button" role="tab">
+                        <i class="fas fa-tools me-2"></i>الأدوات
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Course Content -->
+    <div class="course-content">
+        <div class="container">
+            <div class="tab-content" id="courseTabsContent">
+                <!-- Presentations Tab -->
+                <div class="tab-pane fade show active" id="presentations" role="tabpanel">
+                    <h2 class="language-title">العروض التقديمية للدورة</h2>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 1 - مقدمة في الأمن السيبراني</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://drive.google.com/file/d/1y2fjP3rEO1a38id2_yLGxkENo0Cf3_oV/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>في هذه الجلسة، سنغطي المفاهيم الأساسية للأمن السيبراني وأهميته في العصر الرقمي. سنتعرف على أنواع التهديدات الإلكترونية المختلفة واستراتيجيات الحماية الأساسية. هذه الجلسة تمثل الأساس الذي ستبنى عليه جميع المفاهيم المتقدمة في الدورة.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 2 - أمن الشبكات والتطبيقات</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://drive.google.com/file/d/1dvwrmzYdjbyKM1QV_0V-c186L9evtlyU/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>في هذه الجلسة، نتعمق في تأمين البنية التحتية للشبكات والتطبيقات. سنتعلم كيفية حماية البيانات المنقولة عبر الشبكات وكيفية تأمين التطبيقات من الثغرات الشائعة.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 3 - أدوات الأمن السيبراني</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://drive.google.com/file/d/1sPeh-Hj57yKo2cf5b6qWJowJoRpDY3gS/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>في هذه الجلسة، سنتعرف على أهم الأدوات المستخدمة في مجال الأمن السيبراني سواءً لأغراض الحماية أو لاختبار الاختراق الأخلاقي، مع تطبيقات عملية.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 4 - استراتيجيات متقدمة في الأمن السيبراني</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://drive.google.com/file/d/1EY36CkDIxhlnO0WjT4tLTO_GmyeSxmda/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>نختتم دورتنا باستراتيجيات متقدمة في الأمن السيبراني تشمل إدارة الحوادث الأمنية، التخطيط للاستجابة للطوارئ، وأفضل الممارسات في تأمين البنية التحتية للمؤسسات.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Basics Tab -->
+                <div class="tab-pane fade" id="basics" role="tabpanel">
+                    <h2 class="language-title">أساسيات الأمن السيبراني</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">المفاهيم الأساسية</h3>
+                        
+                        <div class="content-card">
+                            <h3>مقدمة في الأمن السيبراني</h3>
+                            <ul>
+                                <li>ما هو الأمن السيبراني وأهميته في العصر الرقمي</li>
+                                <li>الفرق بين الأمن السيبراني وأمن المعلومات</li>
+                                <li>مبادئ الأمن السيبراني الأساسية (CIA Triad)</li>
+                                <li>أنواع التهديدات الإلكترونية والهجمات الشائعة</li>
+                                <li>سلسلة القيمة في الهجمات الإلكترونية (Cyber Kill Chain)</li>
+                                <li>الإطار القانوني والأخلاقي في الأمن السيبراني</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card threat-card">
+                            <h3>التهديدات الإلكترونية الشائعة</h3>
+                            <ul>
+                                <li>هجمات البرمجيات الخبيثة (Malware): فيروسات، ديدان، أحصنة طروادة</li>
+                                <li>هجمات التصيد (Phishing) والهندسة الاجتماعية</li>
+                                <li>هجمات حجب الخدمة (DDoS)</li>
+                                <li>هجمات حقن SQL وقواعد البيانات</li>
+                                <li>هجمات الوسيط (Man-in-the-Middle)</li>
+                                <li>استغلال الثغرات في الأنظمة والتطبيقات</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card solution-card">
+                            <h3>استراتيجيات الحماية الأساسية</h3>
+                            <ul>
+                                <li>إدارة الهوية والوصول (IAM)</li>
+                                <li>التشفير وأساليب حماية البيانات</li>
+                                <li>جدران الحماية وأنظمة كشف الاختراق</li>
+                                <li>النسخ الاحتياطي واستراتيجيات الاسترداد</li>
+                                <li>التوعية الأمنية للمستخدمين</li>
+                                <li>إدارة الثغرات وتحديثات الأمان</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Networks Tab -->
+                <div class="tab-pane fade" id="networks" role="tabpanel">
+                    <h2 class="language-title">أمن الشبكات</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">أساسيات أمن الشبكات</h3>
+                        
+                        <div class="content-card">
+                            <h3>حماية البنية التحتية للشبكات</h3>
+                            <ul>
+                                <li>مقدمة في بروتوكولات الشبكات وأمنها</li>
+                                <li>تأمين أجهزة التوجيه والمحولات</li>
+                                <li>إعدادات الأمان للشبكات اللاسلكية (Wi-Fi Security)</li>
+                                <li>شبكات VPN وتأمين الاتصالات عن بُعد</li>
+                                <li>تقسيم الشبكات (Network Segmentation) لأغراض أمنية</li>
+                                <li>مراقبة حركة الشبكة والكشف عن الأنشطة المشبوهة</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>أنظمة الحماية المتقدمة</h3>
+                            <ul>
+                                <li>جدران الحماية (Firewalls): أنواعها وإعداداتها</li>
+                                <li>أنظمة كشف الاختراق (IDS) وأنظمة منع الاختراق (IPS)</li>
+                                <li>أنظمة كشف التسلل (Honeypots)</li>
+                                <li>إدارة السجلات الأمنية وتحليلها</li>
+                                <li>أمن شبكات IoT والأجهزة الذكية</li>
+                                <li>تأمين اتصالات السحابة الإلكترونية</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span>مثال: تحليل حركة الشبكة</span>
+                                <span class="code-language">Wireshark Filter</span>
+                            </div>
+# تصفية حركة HTTP
+http
+
+# تصفية حركة DNS
+dns
+
+# تصفية حركة من IP معين
+ip.src == 192.168.1.100
+
+# تصفية حركة تحتوي على كلمة سر
+http contains "password"
+
+# تصفية حركة البورتات المشبوهة
+tcp.port == 4444
+
+# تصفية حركة TCP مع flags معينة
+tcp.flags.syn == 1 and tcp.flags.ack == 0
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="container">
+                            <h3 class="text-center mb-4" style="color: white;">المهارات التي ستكتسبها</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>أمن الشبكات</span>
+                                            <span>92%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>جدران الحماية</span>
+                                            <span>88%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>تحليل الحركة</span>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>شبكات VPN</span>
+                                            <span>90%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Applications Tab -->
+                <div class="tab-pane fade" id="applications" role="tabpanel">
+                    <h2 class="language-title">أمن التطبيقات</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">ثغرات الويب الشائعة</h3>
+                        
+                        <div class="content-card threat-card">
+                            <h3>OWASP Top 10 2023</h3>
+                            <ul>
+                                <li>حقن SQL (SQL Injection) واستغلال قواعد البيانات</li>
+                                <li>كسر المصادقة (Broken Authentication) وإدارة الجلسات</li>
+                                <li>فضيحة البيانات الحساسة (Sensitive Data Exposure)</li>
+                                <li>حقن XML (XXE) وهجمات المحلل</li>
+                                <li>كسر التحكم في الوصول (Broken Access Control)</li>
+                                <li>تكوين خاطئ للأمان (Security Misconfiguration)</li>
+                                <li>موقع عبر النص (XSS) -反射型和存储型</li>
+                                <li>إلغاء التسلسل غير الآمن (Insecure Deserialization)</li>
+                                <li>استخدام المكونات ذات الثغرات (Using Components with Known Vulnerabilities)</li>
+                                <li>سجلات ومراقبة غير كافية (Insufficient Logging & Monitoring)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card solution-card">
+                            <h3>استراتيجيات تأمين التطبيقات</h3>
+                            <ul>
+                                <li>التطوير الآمن (Secure Coding Practices)</li>
+                                <li>اختبار الاختراق الأخلاقي (Ethical Hacking)</li>
+                                <li>فحص الكود الأمني (Code Review)</li>
+                                <li>اختبارات الأمان الآلي (Automated Security Testing)</li>
+                                <li>إدارة الثغرات وتحديثات الأمان</li>
+                                <li>تنفيذ إطار عمل أمني (Security Framework)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="code-example">
+                            <div class="code-header">
+                                <span>مثال: منع هجمات SQL Injection</span>
+                                <span class="code-language">PHP - PDO</span>
+                            </div>
+// كود غير آمن - قابل لحقن SQL
+$username = $_POST['username'];
+$password = $_POST['password'];
+$query = "SELECT * FROM users WHERE username = '$username' AND password = '$password'";
+
+// كود آمن باستخدام PDO
+$username = $_POST['username'];
+$password = $_POST['password'];
+
+$stmt = $pdo->prepare("SELECT * FROM users WHERE username = :username AND password = :password");
+$stmt->execute(['username' => $username, 'password' => $password]);
+$user = $stmt->fetch();
+
+// كود آمن باستخدام prepared statements
+$stmt = $pdo->prepare("SELECT * FROM users WHERE username = ? AND password = ?");
+$stmt->execute([$username, $password]);
+$user = $stmt->fetch();
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="المدرب" class="instructor-img">
+                        <h3>المهندس إبراهيم صلاح</h3>
+                        <p class="text-muted">خبير أمن سيبراني معتمد</p>
+                        <p>خبير أمن معلومات مع أكثر من 10 سنوات خبرة في مجال الأمن السيبراني. حاصل على شهادات CISSP, CEH, Security+. عمل مع شركات كبرى في مجال تأمين البنية التحتية.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary me-2">CISSP</span>
+                            <span class="badge bg-success me-2">CEH</span>
+                            <span class="badge bg-warning me-2">Security+</span>
+                            <span class="badge bg-info">OSCP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools Tab -->
+                <div class="tab-pane fade" id="tools" role="tabpanel">
+                    <h2 class="language-title">أدوات الأمن السيبراني</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">أدوات الاختراق الأخلاقي</h3>
+                        
+                        <div class="tool-card">
+                            <h5>Nmap - مسح الشبكات</h5>
+                            <p>أداة مسح الشبكات لاكتشاف المضيفين والخدمات المتاحة</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Network Scanning</span>
+                                <span class="badge bg-success me-1">Port Discovery</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>Wireshark - تحليل الحركة</h5>
+                            <p>أداة تحليل بروتوكولات الشبكات وفحص الحزم</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Packet Analysis</span>
+                                <span class="badge bg-success me-1">Network Forensics</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>Metasploit - استغلال الثغرات</h5>
+                            <p>إطار عمل لاختبار الاختراق وتطوير exploits</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Penetration Testing</span>
+                                <span class="badge bg-success me-1">Exploit Development</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>Burp Suite - اختبار تطبيقات الويب</h5>
+                            <p>منصة متكاملة لاختبار أمان تطبيقات الويب</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Web Application Testing</span>
+                                <span class="badge bg-success me-1">Vulnerability Scanning</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">مشاريع عملية</h3>
+                        
+                        <div class="content-card">
+                            <h3>مشروع 1: بناء مختبر أمني</h3>
+                            <ul>
+                                <li>إعداد بيئة افتراضية آمنة للاختبار</li>
+                                <li>تثبيت وتكوين أدوات الأمن السيبراني</li>
+                                <li>إنشاء شبكة معزولة للتدريب</li>
+                                <li>إعداد أنظمة المراقبة والكشف</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>مشروع 2: اختبار اختراق موقع ويب</h3>
+                            <ul>
+                                <li>جمع المعلومات والاستطلاع</li>
+                                <li>اكتشاف الثغرات وتقييمها</li>
+                                <li>استغلال الثغرات والحصول على صلاحيات</li>
+                                <li>تقرير النتائج والتوصيات</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>مشروع 3: تحليل برمجية خبيثة</h3>
+                            <ul>
+                                <li>تحليل سلوك البرمجيات الخبيثة</li>
+                                <li>فك التشفير وإعادة التجميع</li>
+                                <li>تحديد نقاط الضعف وآليات الانتشار</li>
+                                <li>تطوير توقيعات للحماية</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-enroll">
+                <i class="fas fa-lock me-2"></i>سجل الآن في الدورة
+            </button>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="Homepage.html" class="back-btn">
+        <i class="fas fa-arrow-right"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // تفعيل tabs البootstrap
+        const triggerTabList = document.querySelectorAll('#courseTabs button')
+        triggerTabList.forEach(triggerEl => {
+            const tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', event => {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        })
+
+        // إضافة تأثيرات scroll
+        window.addEventListener('scroll', function() {
+            const backBtn = document.querySelector('.back-btn');
+            if (window.scrollY > 300) {
+                backBtn.style.transform = 'scale(1.1)';
+            } else {
+                backBtn.style.transform = 'scale(1)';
+            }
+        });
+
+        // تأثيرات للكروت
+        document.querySelectorAll('.content-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // تأثير fade-in للعروض التقديمية
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.presentation-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

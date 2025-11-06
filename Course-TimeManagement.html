@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة إدارة الوقت - كيان شباب بحري</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-teal: #20B2AA;
+            --dark-teal: #008080;
+            --accent-color: #FFA500;
+            --warning-color: #FFD700;
+            --danger-color: #dc3545;
+            --time-teal: #20B2AA;
+            --time-orange: #FFA500;
+            --time-gold: #FFD700;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #20B2AA 0%, #FFA500 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .course-header {
+            background: linear-gradient(135deg, var(--time-teal) 0%, var(--time-orange) 100%);
+            color: white;
+            padding: 70px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+        
+        .course-header::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        
+        .logo {
+            height: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .course-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .course-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .instructor-name {
+            font-size: 1.3rem;
+            color: var(--time-gold);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .course-stats {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px auto;
+            max-width: 1000px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--time-gold);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            border-bottom: 4px solid rgba(255,255,255,0.2);
+            justify-content: center;
+            margin-bottom: 0;
+        }
+        
+        .nav-tabs .nav-link {
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 0 8px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transform: translateY(2px);
+        }
+        
+        .course-content {
+            background: white;
+            border-radius: 30px 30px 0 0;
+            margin-top: -20px;
+            box-shadow: 0 -20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            padding: 50px 0;
+            min-height: 1200px;
+            color: #333;
+        }
+        
+        .tab-pane {
+            padding: 35px 0;
+        }
+        
+        .language-title {
+            color: var(--time-teal);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            text-align: center;
+            border-bottom: 4px solid var(--time-teal);
+            padding-bottom: 18px;
+            position: relative;
+            line-height: 1.3;
+        }
+        
+        .language-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--time-orange);
+        }
+        
+        .module-section {
+            margin-bottom: 45px;
+        }
+        
+        .module-title {
+            color: var(--time-teal);
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-right: 18px;
+            border-right: 5px solid var(--time-orange);
+            line-height: 1.4;
+        }
+        
+        .content-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-right: 6px solid var(--time-teal);
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--time-orange), var(--time-teal));
+        }
+        
+        .content-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .content-card h3 {
+            color: var(--time-teal);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            position: relative;
+            padding-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .content-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--time-orange);
+        }
+        
+        .content-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .content-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+            position: relative;
+            padding-right: 30px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .content-card li:hover {
+            background: rgba(255,255,255,0.5);
+            padding-right: 35px;
+        }
+        
+        .content-card li:before {
+            content: '⏰';
+            position: absolute;
+            right: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .content-card li:hover:before {
+            transform: scale(1.2);
+        }
+        
+        .content-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .planning-card {
+            background: linear-gradient(135deg, #e8f4fd 0%, #d1ecf1 100%);
+            border-right: 6px solid #4CC9F0;
+        }
+        
+        .planning-card h3 {
+            color: #4CC9F0;
+        }
+        
+        .planning-card li:before {
+            content: '📅';
+        }
+        
+        .productivity-card {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-right: 6px solid var(--time-gold);
+        }
+        
+        .productivity-card h3 {
+            color: #e6b400;
+        }
+        
+        .productivity-card li:before {
+            content: '⚡';
+        }
+        
+        .habits-card {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-right: 6px solid var(--time-orange);
+        }
+        
+        .habits-card h3 {
+            color: var(--time-orange);
+        }
+        
+        .habits-card li:before {
+            content: '🔄';
+        }
+        
+        .presentation-section {
+            margin-bottom: 50px;
+        }
+        
+        .presentation-title {
+            color: var(--time-teal);
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .presentation-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .presentation-container:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        
+        .presentation-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .presentation-description {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+            border-right: 4px solid var(--time-orange);
+            line-height: 1.7;
+        }
+        
+        .technique-example {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 22px 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            border-left: 5px solid var(--time-orange);
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .technique-header {
+            background: #2d2d2d;
+            padding: 8px 18px;
+            margin: -25px -25px 18px -25px;
+            border-radius: 15px 15px 0 0;
+            color: #ccc;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .technique-type {
+            color: var(--time-orange);
+        }
+        
+        .btn-enroll {
+            background: linear-gradient(135deg, var(--time-teal) 0%, var(--dark-teal) 100%);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            border: none;
+            transition: all 0.4s ease;
+            display: block;
+            margin: 45px auto;
+            box-shadow: 0 10px 25px rgba(32, 178, 170, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-enroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn-enroll:hover {
+            background: linear-gradient(135deg, var(--dark-teal) 0%, #006666 100%);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(32, 178, 170, 0.6);
+        }
+        
+        .btn-enroll:hover::before {
+            right: 100%;
+        }
+        
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--time-teal) 0%, var(--time-orange) 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            background: linear-gradient(135deg, var(--time-orange) 0%, #ff8c00 100%);
+            transform: translateY(-5px) scale(1.1);
+            color: white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+        
+        .progress-section {
+            background: linear-gradient(135deg, var(--time-teal) 0%, var(--time-orange) 100%);
+            color: white;
+            padding: 35px 0;
+            margin: 35px 0;
+            border-radius: 18px;
+        }
+        
+        .skill-item {
+            margin-bottom: 22px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .progress-bar {
+            background: var(--time-gold);
+            border-radius: 10px;
+        }
+        
+        .instructor-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 25px 0;
+            border: 2px solid var(--time-teal);
+        }
+        
+        .instructor-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--time-teal);
+            margin-bottom: 18px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 12px 0;
+            border-left: 4px solid var(--time-orange);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .tool-card h5 {
+            color: var(--time-teal);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .tool-card .badge {
+            font-size: 0.75rem;
+        }
+        
+        @media (max-width: 768px) {
+            .course-title {
+                font-size: 2.2rem;
+            }
+            
+            .course-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .instructor-name {
+                font-size: 1.1rem;
+            }
+            
+            .nav-tabs .nav-link {
+                padding: 12px 16px;
+                font-size: 1rem;
+            }
+            
+            .language-title {
+                font-size: 2rem;
+            }
+            
+            .module-title {
+                font-size: 1.6rem;
+            }
+            
+            .presentation-iframe {
+                height: 400px;
+            }
+            
+            .back-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .course-header {
+                padding: 50px 0 25px;
+            }
+            
+            .course-title {
+                font-size: 1.8rem;
+            }
+            
+            .presentation-iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="course-header">
+        <div class="container">
+            <img src="https://i.supaimg.com/29ffa12d-3bc4-4b8a-ab26-603ffb2cb97c.png" alt="كيان شباب بحري" class="logo">
+            <h1 class="course-title">دورة إدارة الوقت</h1>
+            <p class="course-subtitle">احترف تنظيم وقتك وزيادة إنتاجيتك وتحقيق أهدافك</p>
+            <p class="instructor-name">مقدمة من الدكتور محمد عبدالله</p>
+            
+            <div class="course-stats">
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">40</span>
+                            <span class="stat-label">ساعة تدريب</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">15</span>
+                            <span class="stat-label">تمرين عملي</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">تطبيق عملي</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">شهادة</span>
+                            <span class="stat-label">معتمدة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="nav nav-tabs" id="courseTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="presentations-tab" data-bs-toggle="tab" data-bs-target="#presentations" type="button" role="tab">
+                        <i class="fas fa-desktop me-2"></i>العروض التقديمية
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="planning-tab" data-bs-toggle="tab" data-bs-target="#planning" type="button" role="tab">
+                        <i class="fas fa-calendar-alt me-2"></i>التخطيط
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="productivity-tab" data-bs-toggle="tab" data-bs-target="#productivity" type="button" role="tab">
+                        <i class="fas fa-chart-line me-2"></i>الإنتاجية
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="habits-tab" data-bs-toggle="tab" data-bs-target="#habits" type="button" role="tab">
+                        <i class="fas fa-brain me-2"></i>العادات
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="tools-tab" data-bs-toggle="tab" data-bs-target="#tools" type="button" role="tab">
+                        <i class="fas fa-tools me-2"></i>الأدوات
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Course Content -->
+    <div class="course-content">
+        <div class="container">
+            <div class="tab-content" id="courseTabsContent">
+                <!-- Presentations Tab -->
+                <div class="tab-pane fade show active" id="presentations" role="tabpanel">
+                    <h2 class="language-title">العروض التقديمية للدورة</h2>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 1 - أساسيات إدارة الوقت</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://docs.google.com/presentation/d/1y2fjP3rEO1a38id2_yLGxkENo0Cf3_oV/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>في هذه الجلسة، سنغطي المفاهيم الأساسية لإدارة الوقت وأهميتها في الحياة الشخصية والمهنية. سنتعرف على معوقات إدارة الوقت، وأسس التخطيط الفعال، وكيفية تحديد الأولويات.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 2 - تقنيات التخطيط المتقدم</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://docs.google.com/presentation/d/1dvwrmzYdjbyKM1QV_0V-c186L9evtlyU/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>نتعمق في هذه الجلسة في تقنيات التخطيط المتقدمة مثل مصفوفة أيزنهاور، طريقة GTD، والتخطيط الأسبوعي والشهري. سنتعلم كيفية وضع أهداف ذكية وتحويلها إلى خطط عملية.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 3 - زيادة الإنتاجية الشخصية</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://docs.google.com/presentation/d/1sPeh-Hj57yKo2cf5b6qWJowJoRpDY3gS/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>في هذه الجلسة، نستكشف استراتيجيات زيادة الإنتاجية الشخصية بما في ذلك تقنية البومودورو، إدارة الطاقة والتركيز، والتغلب على التسويف والمماطلة.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 4 - بناء عادات فعالة</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://docs.google.com/presentation/d/1EY36CkDIxhlnO0WjT4tLTO_GmyeSxmda/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>نختتم دورتنا ببناء عادات فعالة تدعم إدارة الوقت. سنتعلم كيفية تكوين عادات جديدة، كسر العادات السيئة، ودمج إدارة الوقت في نمط الحياة اليومي.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Planning Tab -->
+                <div class="tab-pane fade" id="planning" role="tabpanel">
+                    <h2 class="language-title">التخطيط الفعال للوقت</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">أسس التخطيط الاستراتيجي</h3>
+                        
+                        <div class="content-card planning-card">
+                            <h3>التخطيط الذكي للأهداف</h3>
+                            <ul>
+                                <li>نموذج SMART لوضع الأهداف الذكية</li>
+                                <li>التخطيط الاستراتيجي للحياة والمهنة</li>
+                                <li>تحليل SWOT الشخصي</li>
+                                <li>تحديد الرؤية والرسالة الشخصية</li>
+                                <li>كسر الأهداف الكبيرة إلى مهام صغيرة</li>
+                                <li>وضع مؤشرات قياس الأداء الشخصي</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card planning-card">
+                            <h3>تقنيات تحديد الأولويات</h3>
+                            <ul>
+                                <li>مصفوفة أيزنهاور (مهم vs عاجل)</li>
+                                <li>تحليل باريتو (قاعدة 80/20)</li>
+                                <li>طريقة ABC للترتيب حسب الأهمية</li>
+                                <li>تحديد المهام عالية القيمة</li>
+                                <li>التوازن بين الحياة والعمل</li>
+                                <li>إدارة الطوارئ والمفاجآت</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="technique-example">
+                            <div class="technique-header">
+                                <span>مثال: مصفوفة أيزنهاور</span>
+                                <span class="technique-type">Eisenhower Matrix</span>
+                            </div>
+1. المربع الأول: مهم وعاجل
+   - الأزمات والمواعيد النهائية
+   - المشاكل الصحية الطارئة
+   - معالجة فورية
+
+2. المربع الثاني: مهم وغير عاجل
+   - التخطيط الاستراتيجي
+   - تطوير المهارات
+   - بناء العلاقات
+   - الرعاية الصحية الوقائية
+
+3. المربع الثالث: غير مهم وعاجل
+   - بعض المكالمات الهاتفية
+   - بعض الاجتماعات
+   - تفويض أو تقليل
+
+4. المربع الرابع: غير مهم وغير عاجل
+   - التصفح العشوائي للإنترنت
+   - مشاهدة التلفاز المفرطة
+   - تجنب أو إلغاء
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Productivity Tab -->
+                <div class="tab-pane fade" id="productivity" role="tabpanel">
+                    <h2 class="language-title">زيادة الإنتاجية الشخصية</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">تقنيات الإنتاجية الفعالة</h3>
+                        
+                        <div class="content-card productivity-card">
+                            <h3>التغلب على التسويف</h3>
+                            <ul>
+                                <li>أسباب التسويف النفسية والبيئية</li>
+                                <li>تقنية "قاعدة الدقيقتين"</li>
+                                <li>كسر دائرة المماطلة</li>
+                                <li>بناء نظام المساءلة الذاتية</li>
+                                <li>إدارة المشاعر السلبية</li>
+                                <li>مكافأة الذات للإنجاز</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card productivity-card">
+                            <h3>تقنيات التركيز والإنجاز</h3>
+                            <ul>
+                                <li>تقنية البومودورو (25+5 دقيقة)</li>
+                                <li>التدفق الذهني (Flow State)</li>
+                                <li>إدارة المقاطعات والانقطاعات</li>
+                                <li>التركيز على مهمة واحدة (Single-tasking)</li>
+                                <li>إدارة الطاقة والراحة</li>
+                                <li>تحسين بيئة العمل</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="technique-example">
+                            <div class="technique-header">
+                                <span>مثال: تطبيق تقنية البومودورو</span>
+                                <span class="technique-type">Pomodoro Technique</span>
+                            </div>
+1. التخطيط للمهام
+   - تحديد المهام المطلوبة
+   - تقدير الوقت اللازم
+   - ترتيب المهام حسب الأولوية
+
+2. دورة العمل (25 دقيقة)
+   - ضبط المؤقت لـ 25 دقيقة
+   - العمل بتركيز كامل
+   - تجنب جميع المقاطعات
+
+3. استراحة قصيرة (5 دقائق)
+   - الابتعاد عن مكان العمل
+   - تمارين التمدد
+   - شرب الماء
+
+4. استراحة طويلة (15-30 دقيقة)
+   - بعد 4 دورات بومودورو
+   - استراحة حقيقية
+   - تجديد الطاقة
+
+5. التقييم والتعديل
+   - تقييم الإنتاجية
+   - تعديل الخطة حسب الحاجة
+   - تحسين النظام
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="container">
+                            <h3 class="text-center mb-4" style="color: white;">المهارات التي ستكتسبها</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>التخطيط الاستراتيجي</span>
+                                            <span>90%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>تحديد الأولويات</span>
+                                            <span>88%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>التركيز والإنتاجية</span>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>إدارة التسويف</span>
+                                            <span>82%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 82%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Habits Tab -->
+                <div class="tab-pane fade" id="habits" role="tabpanel">
+                    <h2 class="language-title">بناء العادات الفعالة</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">علم بناء العادات</h3>
+                        
+                        <div class="content-card habits-card">
+                            <h3>تكوين العادات الجديدة</h3>
+                            <ul>
+                                <li>قاعدة الـ 21 يوم لتكوين العادات</li>
+                                <li>نموذج الإشارة - الروتين - المكافأة</li>
+                                <li>بدء العادات الصغيرة (Tiny Habits)</li>
+                                <li>ربط العادات الجديدة بالقديمة</li>
+                                <li>تحديد الإشارات البيئية</li>
+                                <li>تصميم نظام المكافآت</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card habits-card">
+                            <h3>كسر العادات السيئة</h3>
+                            <ul>
+                                <li>تحديد محفزات العادات السيئة</li>
+                                <li>استبدال العادات بدلاً من إلغائها</li>
+                                <li>إعادة تصميم البيئة المحيطة</li>
+                                <li>بناء نظام المساءلة</li>
+                                <li>إدارة الضغوط والمشاعر</li>
+                                <li>التسامح مع النفس عند الفشل</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="technique-example">
+                            <div class="technique-header">
+                                <span>مثال: نموذج بناء العادات</span>
+                                <span class="technique-type">Habit Loop Model</span>
+                            </div>
+1. الإشارة (Cue)
+   - الوقت: بعد الاستيقاظ مباشرة
+   - المكان: على مكتب العمل
+   - المشاعر: الشعور بالتوتر
+   - الأشخاص: رؤية زميل معين
+   - الفعل السابق: انتهاء اجتماع
+
+2. الرغبة (Craving)
+   - الرغبة في الشعور بالإنجاز
+   - الرغبة في التقليل من التوتر
+   - الرغبة في القبول الاجتماعي
+   - الرغبة في الراحة والاسترخاء
+
+3. الاستجابة (Response)
+   - البدء في العمل على المهمة
+   - ممارسة تمارين التنفس
+   - إجراء مكالمة اجتماعية
+   - أخذ استراحة قصيرة
+
+4. المكافأة (Reward)
+   - الشعور بالإنجاز
+   - انخفاض مستوى التوتر
+   - تعزيز العلاقات
+   - تجديد الطاقة
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="المدرب" class="instructor-img">
+                        <h3>الدكتور محمد عبدالله</h3>
+                        <p class="text-muted">خبير تطوير الذات وإدارة الوقت</p>
+                        <p>خبير في تطوير الذات وإدارة الوقت مع أكثر من 12 سنة خبرة في مجال التدريب والاستشارات. حاصل على شهادات مدرب معتمد في إدارة الوقت وتطوير الذات. قدم دورات وورش عمل لأكثر من 5000 متدرب في الشرق الأوسط.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary me-2">Time Management Expert</span>
+                            <span class="badge bg-success me-2">Productivity Coach</span>
+                            <span class="badge bg-warning me-2">Habit Formation</span>
+                            <span class="badge bg-info">Personal Development</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tools Tab -->
+                <div class="tab-pane fade" id="tools" role="tabpanel">
+                    <h2 class="language-title">أدوات إدارة الوقت</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">أدوات التخطيط والتتبع</h3>
+                        
+                        <div class="tool-card">
+                            <h5>تطبيقات التخطيط اليومي</h5>
+                            <p>أدوات مثل Google Calendar, Microsoft To Do, Todoist للتخطيط اليومي والأسبوعي</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Daily Planning</span>
+                                <span class="badge bg-success me-1">Task Management</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>أدوات تتبع الوقت</h5>
+                            <p>تطبيقات مثل Toggl, RescueTime, Clockify لتحليل كيفية قضاء الوقت</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Time Tracking</span>
+                                <span class="badge bg-success me-1">Productivity Analysis</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>منصات إدارة المشاريع</h5>
+                            <p>أدوات مثل Trello, Asana, Notion لإدارة المهام والمشاريع المعقدة</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Project Management</span>
+                                <span class="badge bg-success me-1">Collaboration</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>أدوات التركيز</h5>
+                            <p>تطبيقات مثل Forest, Freedom, Focus@Will لتحسين التركيز وتقليل المقاطعات</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Focus Enhancement</span>
+                                <span class="badge bg-success me-1">Distraction Blocking</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">تمارين عملية</h3>
+                        
+                        <div class="content-card">
+                            <h3>التمرين 1: تحليل استخدام الوقت</h3>
+                            <ul>
+                                <li>تسجيل الأنشطة اليومية لمدة أسبوع</li>
+                                <li>تحليل أوقات الضياع والإنتاجية</li>
+                                <li>تحديد مجالات التحسين</li>
+                                <li>وضع خطة لتحسين استخدام الوقت</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>التمرين 2: بناء نظام التخطيط الأسبوعي</h3>
+                            <ul>
+                                <li>تحديد الأهداف الأسبوعية</li>
+                                <li>تخطيط المهام حسب الأولوية</li>
+                                <li>تخصيص وقت للأنشطة المهمة</li>
+                                <li>مراجعة وتقييم الأداء</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>التمرين 3: تطوير عادة إنتاجية جديدة</h3>
+                            <ul>
+                                <li>اختيار عادة إنتاجية واحدة</li>
+                                <li>تصميم نظام التنفيذ</li>
+                                <li>تطبيق العادة لمدة 21 يوماً</li>
+                                <li>تقييم النتائج والتعديل</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-enroll">
+                <i class="fas fa-clock me-2"></i>سجل الآن في الدورة
+            </button>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="Homepage.html" class="back-btn">
+        <i class="fas fa-arrow-right"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // تفعيل tabs البootstrap
+        const triggerTabList = document.querySelectorAll('#courseTabs button')
+        triggerTabList.forEach(triggerEl => {
+            const tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', event => {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        })
+
+        // إضافة تأثيرات scroll
+        window.addEventListener('scroll', function() {
+            const backBtn = document.querySelector('.back-btn');
+            if (window.scrollY > 300) {
+                backBtn.style.transform = 'scale(1.1)';
+            } else {
+                backBtn.style.transform = 'scale(1)';
+            }
+        });
+
+        // تأثيرات للكروت
+        document.querySelectorAll('.content-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // تأثير fade-in للعروض التقديمية
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.presentation-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

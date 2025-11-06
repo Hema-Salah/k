@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دورة الجرافيك ديزاين - كيان شباب بحري</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-purple: #8A2BE2;
+            --dark-purple: #6A0DAD;
+            --accent-color: #FF6B6B;
+            --warning-color: #FFD93D;
+            --danger-color: #dc3545;
+            --graphic-purple: #8A2BE2;
+            --graphic-pink: #FF6B6B;
+            --graphic-yellow: #FFD93D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #8A2BE2 0%, #FF6B6B 100%);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .course-header {
+            background: linear-gradient(135deg, var(--graphic-purple) 0%, var(--graphic-pink) 100%);
+            color: white;
+            padding: 70px 0 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+        
+        .course-header::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        
+        .logo {
+            height: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(2px 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        .course-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+        }
+        
+        .course-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .instructor-name {
+            font-size: 1.3rem;
+            color: var(--graphic-yellow);
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+        
+        .course-stats {
+            background: rgba(255,255,255,0.15);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 25px auto;
+            max-width: 1000px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+        }
+        
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--graphic-yellow);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            border-bottom: 4px solid rgba(255,255,255,0.2);
+            justify-content: center;
+            margin-bottom: 0;
+        }
+        
+        .nav-tabs .nav-link {
+            color: white;
+            border: none;
+            padding: 16px 28px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            margin: 0 8px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            transform: translateY(2px);
+        }
+        
+        .course-content {
+            background: white;
+            border-radius: 30px 30px 0 0;
+            margin-top: -20px;
+            box-shadow: 0 -20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+            padding: 50px 0;
+            min-height: 1200px;
+            color: #333;
+        }
+        
+        .tab-pane {
+            padding: 35px 0;
+        }
+        
+        .language-title {
+            color: var(--graphic-purple);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 35px;
+            text-align: center;
+            border-bottom: 4px solid var(--graphic-purple);
+            padding-bottom: 18px;
+            position: relative;
+            line-height: 1.3;
+        }
+        
+        .language-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--graphic-pink);
+        }
+        
+        .module-section {
+            margin-bottom: 45px;
+        }
+        
+        .module-title {
+            color: var(--graphic-purple);
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-right: 18px;
+            border-right: 5px solid var(--graphic-pink);
+            line-height: 1.4;
+        }
+        
+        .content-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-right: 6px solid var(--graphic-purple);
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--graphic-pink), var(--graphic-purple));
+        }
+        
+        .content-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .content-card h3 {
+            color: var(--graphic-purple);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            position: relative;
+            padding-bottom: 12px;
+            line-height: 1.4;
+        }
+        
+        .content-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--graphic-pink);
+        }
+        
+        .content-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .content-card li {
+            padding: 10px 0;
+            border-bottom: 1px solid #dee2e6;
+            position: relative;
+            padding-right: 30px;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        
+        .content-card li:hover {
+            background: rgba(255,255,255,0.5);
+            padding-right: 35px;
+        }
+        
+        .content-card li:before {
+            content: '🎨';
+            position: absolute;
+            right: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .content-card li:hover:before {
+            transform: scale(1.2);
+        }
+        
+        .content-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .design-card {
+            background: linear-gradient(135deg, #e8f4fd 0%, #d1ecf1 100%);
+            border-right: 6px solid #4CC9F0;
+        }
+        
+        .design-card h3 {
+            color: #4CC9F0;
+        }
+        
+        .design-card li:before {
+            content: '✏️';
+        }
+        
+        .photo-card {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-right: 6px solid var(--graphic-yellow);
+        }
+        
+        .photo-card h3 {
+            color: #e6b400;
+        }
+        
+        .photo-card li:before {
+            content: '📸';
+        }
+        
+        .branding-card {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-right: 6px solid var(--graphic-pink);
+        }
+        
+        .branding-card h3 {
+            color: var(--graphic-pink);
+        }
+        
+        .branding-card li:before {
+            content: '🏷️';
+        }
+        
+        .presentation-section {
+            margin-bottom: 50px;
+        }
+        
+        .presentation-title {
+            color: var(--graphic-purple);
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin-bottom: 18px;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .presentation-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .presentation-container:hover {
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        
+        .presentation-iframe {
+            width: 100%;
+            height: 500px;
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .presentation-description {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 18px;
+            border-right: 4px solid var(--graphic-pink);
+            line-height: 1.7;
+        }
+        
+        .design-example {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 22px 0;
+            font-family: 'Consolas', 'Courier New', monospace;
+            direction: ltr;
+            text-align: left;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            border-left: 5px solid var(--graphic-pink);
+            position: relative;
+            overflow-x: auto;
+        }
+        
+        .design-header {
+            background: #2d2d2d;
+            padding: 8px 18px;
+            margin: -25px -25px 18px -25px;
+            border-radius: 15px 15px 0 0;
+            color: #ccc;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .design-type {
+            color: var(--graphic-pink);
+        }
+        
+        .btn-enroll {
+            background: linear-gradient(135deg, var(--graphic-purple) 0%, var(--dark-purple) 100%);
+            color: white;
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            border: none;
+            transition: all 0.4s ease;
+            display: block;
+            margin: 45px auto;
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-enroll::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn-enroll:hover {
+            background: linear-gradient(135deg, var(--dark-purple) 0%, #5a0a9c 100%);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(138, 43, 226, 0.6);
+        }
+        
+        .btn-enroll:hover::before {
+            right: 100%;
+        }
+        
+        .back-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, var(--graphic-purple) 0%, var(--graphic-pink) 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            z-index: 1000;
+            transition: all 0.4s ease;
+            text-decoration: none;
+        }
+        
+        .back-btn:hover {
+            background: linear-gradient(135deg, var(--graphic-pink) 0%, #ff5252 100%);
+            transform: translateY(-5px) scale(1.1);
+            color: white;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+        }
+        
+        .progress-section {
+            background: linear-gradient(135deg, var(--graphic-purple) 0%, var(--graphic-pink) 100%);
+            color: white;
+            padding: 35px 0;
+            margin: 35px 0;
+            border-radius: 18px;
+        }
+        
+        .skill-item {
+            margin-bottom: 22px;
+        }
+        
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .progress {
+            height: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .progress-bar {
+            background: var(--graphic-yellow);
+            border-radius: 10px;
+        }
+        
+        .instructor-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 25px 0;
+            border: 2px solid var(--graphic-purple);
+        }
+        
+        .instructor-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--graphic-purple);
+            margin-bottom: 18px;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 12px 0;
+            border-left: 4px solid var(--graphic-pink);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        .tool-card h5 {
+            color: var(--graphic-purple);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .tool-card .badge {
+            font-size: 0.75rem;
+        }
+        
+        @media (max-width: 768px) {
+            .course-title {
+                font-size: 2.2rem;
+            }
+            
+            .course-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .instructor-name {
+                font-size: 1.1rem;
+            }
+            
+            .nav-tabs .nav-link {
+                padding: 12px 16px;
+                font-size: 1rem;
+            }
+            
+            .language-title {
+                font-size: 2rem;
+            }
+            
+            .module-title {
+                font-size: 1.6rem;
+            }
+            
+            .presentation-iframe {
+                height: 400px;
+            }
+            
+            .back-btn {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+                left: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .course-header {
+                padding: 50px 0 25px;
+            }
+            
+            .course-title {
+                font-size: 1.8rem;
+            }
+            
+            .presentation-iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="course-header">
+        <div class="container">
+            <img src="https://i.supaimg.com/29ffa12d-3bc4-4b8a-ab26-603ffb2cb97c.png" alt="كيان شباب بحري" class="logo">
+            <h1 class="course-title">دورة الجرافيك ديزاين</h1>
+            <p class="course-subtitle">احترف تصميم الشعارات والهويات البصرية والإعلانات المذهلة</p>
+            <p class="instructor-name">مقدمة من المصممة سارة أحمد</p>
+            
+            <div class="course-stats">
+                <div class="row">
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">70</span>
+                            <span class="stat-label">ساعة تدريب</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">20</span>
+                            <span class="stat-label">مشروع عملي</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">تدريب عملي</span>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="stat-item">
+                            <span class="stat-number">شهادة</span>
+                            <span class="stat-label">معتمدة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <ul class="nav nav-tabs" id="courseTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="presentations-tab" data-bs-toggle="tab" data-bs-target="#presentations" type="button" role="tab">
+                        <i class="fas fa-desktop me-2"></i>العروض التقديمية
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="design-tab" data-bs-toggle="tab" data-bs-target="#design" type="button" role="tab">
+                        <i class="fas fa-palette me-2"></i>أساسيات التصميم
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="software-tab" data-bs-toggle="tab" data-bs-target="#software" type="button" role="tab">
+                        <i class="fas fa-laptop me-2"></i>برامج التصميم
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="branding-tab" data-bs-toggle="tab" data-bs-target="#branding" type="button" role="tab">
+                        <i class="fas fa-trademark me-2"></i>الهوية البصرية
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="projects-tab" data-bs-toggle="tab" data-bs-target="#projects" type="button" role="tab">
+                        <i class="fas fa-project-diagram me-2"></i>المشاريع
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Course Content -->
+    <div class="course-content">
+        <div class="container">
+            <div class="tab-content" id="courseTabsContent">
+                <!-- Presentations Tab -->
+                <div class="tab-pane fade show active" id="presentations" role="tabpanel">
+                    <h2 class="language-title">العروض التقديمية للدورة</h2>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 1 - مقدمة في الجرافيك ديزاين</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://docs.google.com/presentation/d/1y2fjP3rEO1a38id2_yLGxkENo0Cf3_oV/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>في هذه الجلسة، سنغطي المفاهيم الأساسية للجرافيك ديزاين وأهميته في عالم التسويق والإعلان. سنتعرف على مبادئ التصميم الأساسية، نظرية الألوان، وأساسيات التصميم الجرافيكي.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 2 - أدوبي فوتوشوب للمبتدئين</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://docs.google.com/presentation/d/1dvwrmzYdjbyKM1QV_0V-c186L9evtlyU/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>نتعمق في هذه الجلسة في برنامج فوتوشوب وواجهته الأساسية. سنتعلم الأدوات الأساسية، الطبقات، والتعديل على الصور وإنشاء التصاميم البسيطة.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 3 - أدوبي إليستريتور المتقدم</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://docs.google.com/presentation/d/1sPeh-Hj57yKo2cf5b6qWJowJoRpDY3gS/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>في هذه الجلسة، نستكشف برنامج إليستريتور لتصميم الشعارات والرسوم المتجهة. سنتعلم أدبار الرسم، العمل مع المسارات، وإنشاء تصميمات قابلة للتطوير.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="presentation-section">
+                        <h3 class="presentation-title">الجلسة 4 - تصميم الهوية البصرية</h3>
+                        
+                        <div class="presentation-container">
+                            <iframe src="https://docs.google.com/presentation/d/1EY36CkDIxhlnO0WjT4tLTO_GmyeSxmda/preview" class="presentation-iframe" allow="autoplay"></iframe>
+                            
+                            <div class="presentation-description">
+                                <h4>وصف الجلسة:</h4>
+                                <p>نختتم دورتنا بتصميم الهوية البصرية المتكاملة. سنتعلم كيفية إنشاء دليل هوية بصرية، تصميم الشعارات، واختيار الألوان والخطوط المناسبة للعلامات التجارية.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Design Basics Tab -->
+                <div class="tab-pane fade" id="design" role="tabpanel">
+                    <h2 class="language-title">أساسيات التصميم الجرافيكي</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">مبادئ التصميم الأساسية</h3>
+                        
+                        <div class="content-card design-card">
+                            <h3>نظرية التصميم</h3>
+                            <ul>
+                                <li>مبادئ التصميم السبعة (التوازن، التناسب، الإيقاع)</li>
+                                <li>عناصر التصميم (الخط، الشكل، اللون، الملمس)</li>
+                                <li>نظرية الألوان وعلم النفس البصري</li>
+                                <li>التباين والتسلسل الهرمي البصري</li>
+                                <li>مساحات البيضاء وأهميتها في التصميم</li>
+                                <li>الطباعة وأساسيات اختيار الخطوط</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card design-card">
+                            <h3>التصميم للوسائط المختلفة</h3>
+                            <ul>
+                                <li>تصميم للطباعة vs تصميم للشاشات</li>
+                                <li>أساسيات التصميم للوسائط الاجتماعية</li>
+                                <li>تصميم الشعارات والهويات البصرية</li>
+                                <li>تصميم الإعلانات والمطبوعات</li>
+                                <li>التصميم للتغليف والعلامات التجارية</li>
+                                <li>مواصفات الألوان (RGB, CMYK, Pantone)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="design-example">
+                            <div class="design-header">
+                                <span>مثال: مبادئ التصميم الجيد</span>
+                                <span class="design-type">Design Principles</span>
+                            </div>
+1. التوازن (Balance)
+   - توزيع العناصر بشكل متوازن
+   - تجنب التكديس في منطقة واحدة
+
+2. التباين (Contrast)
+   - استخدام ألوان متباينة
+   - اختلاف في أحجام الخطوط
+
+3. التسلسل الهرمي (Hierarchy)
+   - عناوين رئيسية وفرعية
+   - ترتيب منطقي للمعلومات
+
+4. التناسب (Proportion)
+   - علاقات حجمية متناسبة
+   - مسافات متساوية بين العناصر
+
+5. الإيقاع (Rhythm)
+   - تكرار عناصر التصميم
+   - إنشاء تدفق بصري مريح
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Software Tab -->
+                <div class="tab-pane fade" id="software" role="tabpanel">
+                    <h2 class="language-title">برامج التصميم الجرافيكي</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">أدوبي فوتوشوب</h3>
+                        
+                        <div class="content-card photo-card">
+                            <h3>أساسيات فوتوشوب</h3>
+                            <ul>
+                                <li>واجهة البرنامج والأدوات الأساسية</li>
+                                <li>العمل مع الطبقات والمجموعات</li>
+                                <li>التحديدات والأقنعة (Masks)</li>
+                                <li>التعديل على الصور وتصحيح الألوان</li>
+                                <li>الفلاتر والتأثيرات الخاصة</li>
+                                <li>حفظ الملفات بصيغ مختلفة</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card photo-card">
+                            <h3>فوتوشوب المتقدم</h3>
+                            <ul>
+                                <li>التلاعب بالصور المركبة (Compositing)</li>
+                                <li>الفرش المخصصة والأنماط</li>
+                                <li>العمل مع النصوص والتأثيرات</li>
+                                <li>الوظائف التلقائية (Actions)</li>
+                                <li>تصميم واجهات المستخدم (UI)</li>
+                                <li>التحضير للطباعة</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="design-example">
+                            <div class="design-header">
+                                <span>مثال: خطوات تصميم بانر إعلاني</span>
+                                <span class="design-type">Photoshop Workflow</span>
+                            </div>
+1. إعداد المساحة العمل
+   - إنشاء مستند جديد بالأبعاد المناسبة
+   - ضبط الدقة (Resolution) حسب الاستخدام
+
+2. إضافة الخلفية
+   - اختيار لون أو صورة خلفية
+   - تطبيق التدرجات اللونية
+
+3. إضافة النصوص
+   - اختيار الخط المناسب للعلامة التجارية
+   - ضبط حجم ولون النص
+
+4. إضافة العناصر البصرية
+   - إدراج الشعار والصور
+   - تطبيق التأثيرات والظلال
+
+5. التصدير النهائي
+   - حفظ بصيغة PSD للتحرير
+   - تصدير بصيغة JPG/PNG للنشر
+                        </div>
+                    </div>
+                    
+                    <div class="progress-section">
+                        <div class="container">
+                            <h3 class="text-center mb-4" style="color: white;">المهارات التي ستكتسبها</h3>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>أدوبي فوتوشوب</span>
+                                            <span>92%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>أدوبي إليستريتور</span>
+                                            <span>88%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>نظرية الألوان</span>
+                                            <span>85%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 85%"></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-item">
+                                        <div class="skill-name">
+                                            <span>التصميم للطباعة</span>
+                                            <span>80%</span>
+                                        </div>
+                                        <div class="progress">
+                                            <div class="progress-bar" style="width: 80%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Branding Tab -->
+                <div class="tab-pane fade" id="branding" role="tabpanel">
+                    <h2 class="language-title">الهوية البصرية والبراندينج</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">تصميم الهوية البصرية</h3>
+                        
+                        <div class="content-card branding-card">
+                            <h3>أساسيات البراندينج</h3>
+                            <ul>
+                                <li>ما هي الهوية البصرية وأهميتها</li>
+                                <li>الفرق بين الشعار والهوية البصرية</li>
+                                <li>بحث العلامة التجارية والمنافسين</li>
+                                <li>تطوير استراتيجية العلامة التجارية</li>
+                                <li>بناء دليل الهوية البصرية</li>
+                                <li>تطبيق الهوية على مختلف الوسائط</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card branding-card">
+                            <h3>تصميم الشعارات</h3>
+                            <ul>
+                                <li>أنواع الشعارات (رمز، نص، مختلط)</li>
+                                <li>مبادئ تصميم الشعار الفعال</li>
+                                <li>الرسم الأولي والاسكتشات</li>
+                                <li>التنفيذ الرقمي في إليستريتور</li>
+                                <li>اختيار الألوان والخطوط المناسبة</li>
+                                <li>اختبار الشعار في سياقات مختلفة</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="design-example">
+                            <div class="design-header">
+                                <span>مثال: عناصر دليل الهوية البصرية</span>
+                                <span class="design-type">Brand Guidelines</span>
+                            </div>
+1. الشعار (Logo)
+   - النسخة الأساسية
+   - النسخة الأحادية
+   - مساحة الأمان حول الشعار
+
+2. نظام الألوان (Color Palette)
+   - الألوان الأساسية
+   - الألوان الثانوية
+   - قيم الألوان (RGB, CMYK, HEX)
+
+3. الطباعة (Typography)
+   - الخط الرئيسي للعناوين
+   - الخط الثانوي للنصوص
+   - أحجام الخطوط والمسافات
+
+4. العناصر البصرية (Visual Elements)
+   - الأنماط والأنسجة
+   - الصور والفوتوغرافيا
+   - الأيقونات والرسوم
+
+5. التطبيقات (Applications)
+   - المطبوعات (بطاقات العمل، الخطابات)
+   - الوسائط الرقمية (موقع، وسائل تواصل)
+   - المنتجات والتغليف
+                        </div>
+                    </div>
+                    
+                    <div class="instructor-card">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="المدربة" class="instructor-img">
+                        <h3>المصممة سارة أحمد</h3>
+                        <p class="text-muted">مصممة جرافيك معتمدة</p>
+                        <p>مصممة جرافيك محترفة مع أكثر من 7 سنوات خبرة في مجال التصميم الجرافيكي والهويات البصرية. حاصلة على شهادات Adobe Certified Expert في فوتوشوب وإليستريتور. عملت مع علامات تجارية محلية ودولية في تطوير هوياتها البصرية.</p>
+                        <div class="mt-3">
+                            <span class="badge bg-primary me-2">Adobe Certified</span>
+                            <span class="badge bg-success me-2">Graphic Design</span>
+                            <span class="badge bg-warning me-2">Branding Expert</span>
+                            <span class="badge bg-info">UI/UX Design</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects Tab -->
+                <div class="tab-pane fade" id="projects" role="tabpanel">
+                    <h2 class="language-title">مشاريع الجرافيك ديزاين</h2>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">أدوات التصميم الأساسية</h3>
+                        
+                        <div class="tool-card">
+                            <h5>أدوبي فوتوشوب</h5>
+                            <p>برنامج تحرير الصور والتصميم للوسائط الرقمية والطباعة</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Photo Editing</span>
+                                <span class="badge bg-success me-1">Digital Art</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>أدوبي إليستريتور</h5>
+                            <p>برنامج الرسوم المتجهة لتصميم الشعارات والرسوم التوضيحية</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Vector Graphics</span>
+                                <span class="badge bg-success me-1">Logo Design</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>أدوبي إن ديزاين</h5>
+                            <p>برنامج تخطيط الصفحات للكتب والمجلات والمطبوعات</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">Layout Design</span>
+                                <span class="badge bg-success me-1">Print Media</span>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h5>فigma</h5>
+                            <p>أداة تصميم واجهات المستخدم والتعاون عبر الإنترنت</p>
+                            <div class="mt-2">
+                                <span class="badge bg-primary me-1">UI/UX Design</span>
+                                <span class="badge bg-success me-1">Collaboration</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="module-section">
+                        <h3 class="module-title">مشاريع عملية</h3>
+                        
+                        <div class="content-card">
+                            <h3>مشروع 1: تصميم شعار متكامل</h3>
+                            <ul>
+                                <li>بحث وتحليل العلامة التجارية</li>
+                                <li>رسم اسكتشات أولية للشعار</li>
+                                <li>التنفيذ الرقمي في إليستريتور</li>
+                                <li>تطوير دليل الهوية البصرية</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>مشروع 2: حملة إعلانية متكاملة</h3>
+                            <ul>
+                                <li>تصميم بانرات إعلانية للوسائط الاجتماعية</li>
+                                <li>إنشاء مواد مطبوعة (بروشور، فلير)</li>
+                                <li>تصميم إعلان للصحف والمجلات</li>
+                                <li>تطوير مواد الفيديو والرسوم المتحركة</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-card">
+                            <h3>مشروع 3: هوية بصرية لشركة ناشئة</h3>
+                            <ul>
+                                <li>تطوير استراتيجية العلامة التجارية</li>
+                                <li>تصميم نظام متكامل للهوية البصرية</li>
+                                <li>تطبيق الهوية على مختلف الوسائط</li>
+                                <li>إنشاء دليل هوية بصرية شامل</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn-enroll">
+                <i class="fas fa-palette me-2"></i>سجل الآن في الدورة
+            </button>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <a href="Homepage.html" class="back-btn">
+        <i class="fas fa-arrow-right"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // تفعيل tabs البootstrap
+        const triggerTabList = document.querySelectorAll('#courseTabs button')
+        triggerTabList.forEach(triggerEl => {
+            const tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', event => {
+                event.preventDefault()
+                tabTrigger.show()
+            })
+        })
+
+        // إضافة تأثيرات scroll
+        window.addEventListener('scroll', function() {
+            const backBtn = document.querySelector('.back-btn');
+            if (window.scrollY > 300) {
+                backBtn.style.transform = 'scale(1.1)';
+            } else {
+                backBtn.style.transform = 'scale(1)';
+            }
+        });
+
+        // تأثيرات للكروت
+        document.querySelectorAll('.content-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // تأثير fade-in للعروض التقديمية
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.presentation-section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'all 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>

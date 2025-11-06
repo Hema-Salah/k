@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لجنة العلاقات العامة - كيان شباب بحري</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #003366;
+            --accent-color: #e44d26;
+            --warning-color: #f0db4f;
+            --frontend-orange: #e44d26;
+            --frontend-yellow: #f0db4f;
+            --frontend-blue: #264de4;
+            --pr-color: #9b59b6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+        
+        /* شريط التنقل */
+        .navbar {
+            background: linear-gradient(135deg, var(--frontend-orange) 0%, var(--frontend-blue) 100%);
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: white !important;
+        }
+        
+        .navbar-nav .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            font-weight: 600;
+            margin: 0 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .navbar-nav .nav-link:hover {
+            color: white !important;
+            transform: translateY(-2px);
+        }
+        
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* قسم البطل */
+        .hero-section {
+            background: linear-gradient(135deg, var(--pr-color) 0%, #2c3e50 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+        
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -100px;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+        
+        .animated-text {
+            font-size: 1.8rem;
+            color: var(--frontend-yellow);
+            font-weight: 700;
+            margin-top: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* الأقسام العامة */
+        .section-title {
+            color: var(--pr-color);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            text-align: center;
+            border-bottom: 4px solid var(--pr-color);
+            padding-bottom: 18px;
+            position: relative;
+            line-height: 1.3;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--frontend-orange);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        /* قسم عن اللجنة */
+        .about-section {
+            background: white;
+        }
+        
+        .about-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        
+        .mission-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 18px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border-right: 6px solid var(--pr-color);
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .mission-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--frontend-orange), var(--pr-color));
+        }
+        
+        .mission-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .mission-card h3 {
+            color: var(--pr-color);
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .mission-card h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--frontend-orange);
+        }
+        
+        /* معرض الصور */
+        .gallery-section {
+            background: #f8f9fa;
+        }
+        
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            left: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: all 0.4s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+        
+        /* قسم الإنجازات */
+        .achievements-section {
+            background: white;
+        }
+        
+        .achievement-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--pr-color);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .achievement-icon {
+            font-size: 3rem;
+            color: var(--pr-color);
+            margin-bottom: 20px;
+        }
+        
+        .achievement-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--pr-color);
+            margin-bottom: 10px;
+        }
+        
+        /* قسم الفعاليات */
+        .events-section {
+            background: #f8f9fa;
+        }
+        
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .event-date {
+            background: var(--pr-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .event-day {
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+        }
+        
+        .event-month {
+            font-size: 1.2rem;
+            display: block;
+        }
+        
+        .event-content {
+            padding: 20px;
+        }
+        
+        .event-title {
+            color: var(--pr-color);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        /* قسم الفريق */
+        .team-section {
+            background: white;
+        }
+        
+        .team-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .team-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .team-info {
+            padding: 20px;
+        }
+        
+        .team-name {
+            color: var(--pr-color);
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        .team-role {
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+        
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: var(--pr-color);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            color: var(--frontend-orange);
+            transform: translateY(-3px);
+        }
+        
+        /* قسم التواصل */
+        .contact-section {
+            background: linear-gradient(135deg, var(--pr-color) 0%, #2c3e50 100%);
+            color: white;
+        }
+        
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .form-control {
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+        }
+        
+        .btn-send {
+            background: var(--frontend-orange);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-send:hover {
+            background: #c53707;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* التذييل */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-title {
+            color: var(--frontend-yellow);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-right: 10px;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+        }
+        
+        /* تأثيرات التمرير */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* التجاوب */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .animated-text {
+                font-size: 1.4rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-padding {
+                padding: 50px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- شريط التنقل -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <img src="https://i.supaimg.com/29ffa12d-3bc4-4b8a-ab26-603ffb2cb97c.png" alt="كيان شباب بحري" height="40" class="me-2">
+                كيان شباب بحري
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">عن اللجنة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">معرض الصور</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#achievements">إنجازاتنا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#events">فعالياتنا القادمة</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#team">فريق العمل</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">اتصل بنا</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- قسم البطل -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <h1 class="hero-title">لجنة العلاقات العامة</h1>
+            <p class="hero-subtitle">نحن جسر التواصل بين الكيان والمجتمع، نبني الصورة الذهنية الإيجابية ونسعى لتعزيز العلاقات</p>
+            <div class="animated-text">"التواصل الفعال هو أساس النجاح المؤسسي"</div>
+        </div>
+    </section>
+
+    <!-- قسم عن اللجنة -->
+    <section class="about-section section-padding" id="about">
+        <div class="container">
+            <h2 class="section-title">عن اللجنة</h2>
+            <div class="row">
+                <div class="col-lg-6">
+                    <p class="about-content">
+                        لجنة العلاقات العامة هي الوجه المشرق لكيان شباب بحري، حيث تتحمل مسؤولية بناء الصورة الذهنية الإيجابية وتعزيز التواصل مع مختلف فئات المجتمع. تعمل اللجنة على تطوير استراتيجيات اتصال فعالة تبرز إنجازات الكيان وتوسع دائرة تأثيره.
+                    </p>
+                    <p class="about-content">
+                        نؤمن في لجنة العلاقات العامة بأن التواصل الفعال هو أساس النجاح المؤسسي، لذلك نعمل على بناء جسور التواصل مع المؤسسات والجهات المختلفة، وتعزيز حضور الكيان في المحافل المحلية والإقليمية.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="mission-card">
+                        <h3>رؤيتنا</h3>
+                        <p>أن نكون اللجنة الرائدة في بناء الصورة الذهنية الإيجابية وتعزيز العلاقات المجتمعية لكيان شباب بحري.</p>
+                    </div>
+                    <div class="mission-card">
+                        <h3>رسالتنا</h3>
+                        <p>نسعى لبناء استراتيجيات اتصال فعالة وتعزيز العلاقات مع مختلف الجهات لتحقيق أهداف الكيان.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <section class="gallery-section section-padding" id="gallery">
+        <div class="container">
+            <h2 class="section-title">معرض الصور</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="لقاءات العلاقات العامة">
+                        <div class="gallery-overlay">
+                            <h4>لقاءات تواصلية</h4>
+                            <p>لقاءات مع مؤسسات المجتمع المحلي</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1515168833906-d2a3b82e302a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="فعاليات العلاقات العامة">
+                        <div class="gallery-overlay">
+                            <h4>فعاليات إعلامية</h4>
+                            <p>تنظيم المؤتمرات الصحفية والفعاليات الإعلامية</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="شراكات استراتيجية">
+                        <div class="gallery-overlay">
+                            <h4>شراكات استراتيجية</h4>
+                            <p>توقيع اتفاقيات شراكة مع مؤسسات رائدة</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الإنجازات -->
+    <section class="achievements-section section-padding" id="achievements">
+        <div class="container">
+            <h2 class="section-title">إنجازاتنا</h2>
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="achievement-number">25+</div>
+                        <h4>شراكة استراتيجية</h4>
+                        <p>إبرام أكثر من 25 شراكة استراتيجية مع مؤسسات محلية</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="achievement-number">100+</div>
+                        <h4>حملة إعلامية</h4>
+                        <p>تنفيذ أكثر من 100 حملة إعلامية وتوعوية</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="achievement-number">50+</div>
+                        <h4>فعالية مجتمعية</h4>
+                        <p>تنظيم أكثر من 50 فعالية مجتمعية وتواصلية</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="achievement-card">
+                        <div class="achievement-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <div class="achievement-number">12</div>
+                        <h4>جائزة تميز</h4>
+                        <p>حصولنا على 12 جائزة في مجال العلاقات العامة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفعاليات -->
+    <section class="events-section section-padding" id="events">
+        <div class="container">
+            <h2 class="section-title">فعالياتنا القادمة</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="event-card">
+                        <div class="row g-0">
+                            <div class="col-4">
+                                <div class="event-date">
+                                    <span class="event-day">25</span>
+                                    <span class="event-month">نوفمبر</span>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="event-content">
+                                    <h3 class="event-title">منتدى التواصل المجتمعي</h3>
+                                    <p>منتدى يجمع مؤسسات المجتمع المحلي لتعزيز سبل التعاون</p>
+                                    <small><i class="fas fa-clock me-1"></i> 10:00 صباحاً - 4:00 عصراً</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="event-card">
+                        <div class="row g-0">
+                            <div class="col-4">
+                                <div class="event-date">
+                                    <span class="event-day">02</span>
+                                    <span class="event-month">ديسمبر</span>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="event-content">
+                                    <h3 class="event-title">ورشة مهارات الاتصال</h3>
+                                    <p>ورشة متخصصة في تطوير مهارات الاتصال والتواصل الفعال</p>
+                                    <small><i class="fas fa-clock me-1"></i> 4:00 عصراً - 8:00 مساءً</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="event-card">
+                        <div class="row g-0">
+                            <div class="col-4">
+                                <div class="event-date">
+                                    <span class="event-day">15</span>
+                                    <span class="event-month">ديسمبر</span>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="event-content">
+                                    <h3 class="event-title">حفل توقيع شراكات</h3>
+                                    <p>حفل توقيع اتفاقيات شراكة مع مؤسسات جديدة</p>
+                                    <small><i class="fas fa-clock me-1"></i> 6:00 مساءً - 9:00 مساءً</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="event-card">
+                        <div class="row g-0">
+                            <div class="col-4">
+                                <div class="event-date">
+                                    <span class="event-day">22</span>
+                                    <span class="event-month">ديسمبر</span>
+                                </div>
+                            </div>
+                            <div class="col-8">
+                                <div class="event-content">
+                                    <h3 class="event-title">ملتقى الإعلاميين</h3>
+                                    <p>ملتقى يجمع الإعلاميين لتسليط الضوء على إنجازات الكيان</p>
+                                    <small><i class="fas fa-clock me-1"></i> 11:00 صباحاً - 3:00 ظهراً</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم الفريق -->
+    <section class="team-section section-padding" id="team">
+        <div class="container">
+            <h2 class="section-title">فريق العمل</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="رئيس اللجنة" class="team-img">
+                        <div class="team-info">
+                            <h3 class="team-name">يوسف محمد</h3>
+                            <p class="team-role">رئيس اللجنة</p>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1494790108755-2616c113a1d1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="منسق العلاقات" class="team-img">
+                        <div class="team-info">
+                            <h3 class="team-name">لمياء أحمد</h3>
+                            <p class="team-role">منسق العلاقات</p>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="منسق الإعلام" class="team-img">
+                        <div class="team-info">
+                            <h3 class="team-name">خالد إبراهيم</h3>
+                            <p class="team-role">منسق الإعلام</p>
+                            <div class="social-icons">
+                                <a href="#"><i class="fab fa-twitter"></i></a>
+                                <a href="#"><i class="fab fa-linkedin"></i></a>
+                                <a href="#"><i class="fab fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section class="contact-section section-padding" id="contact">
+        <div class="container">
+            <h2 class="section-title" style="color: white;">انضم إلينا</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <p class="text-center mb-4">هل ترغب في الانضمام إلى فريقنا المتميز؟ املأ النموذج أدناه وسنتواصل معك قريباً</p>
+                        <form>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="الاسم الكامل" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="البريد الإلكتروني" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" class="form-control" placeholder="رقم الهاتف">
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-control" required>
+                                        <option value="">اختر مجال الاهتمام</option>
+                                        <option value="علاقات">العلاقات العامة</option>
+                                        <option value="إعلام">الإعلام والتواصل</option>
+                                        <option value="شراكات">إبرام الشراكات</option>
+                                        <option value="أخرى">مجالات أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="4" placeholder="لماذا ترغب في الانضمام إلى لجنة العلاقات العامة؟"></textarea>
+                                </div>
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-send">إرسال الطلب</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="https://i.supaimg.com/29ffa12d-3bc4-4b8a-ab26-603ffb2cb97c.png" alt="كيان شباب بحري" class="footer-logo">
+                    <p>كيان شبابي يهدف إلى تمكين الشباب وتنمية مهاراتهم وبناء جيل قادر على تحمل المسؤولية والمساهمة في تنمية المجتمع.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h4 class="footer-title">روابط سريعة</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#about">عن اللجنة</a></li>
+                        <li><a href="#gallery">معرض الصور</a></li>
+                        <li><a href="#achievements">إنجازاتنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-title">لجان الكيان</h4>
+                    <ul class="footer-links">
+                        <li><a href="hr.html">الموارد البشرية</a></li>
+                        <li><a href="organization.html">التنظيم</a></li>
+                        <li><a href="pr.html">العلاقات العامة</a></li>
+                        <li><a href="media.html">الميديا</a></li>
+                        <li><a href="community.html">الخدمات المجتمعية</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 mb-4">
+                    <h4 class="footer-title">تواصل معنا</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> حي بحري، الخرطوم، السودان</li>
+                        <li><i class="fas fa-phone me-2"></i> +249 123 456 789</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@kayanbahri.sd</li>
+                    </ul>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; كيان شباب بحري 2023</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // تأثيرات التمرير
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // تطبيق التأثير على العناصر
+            fadeElements.forEach(element => {
+                element.classList.remove('visible');
+            });
+            
+            window.addEventListener('scroll', fadeInOnScroll);
+            fadeInOnScroll(); // تشغيل مرة أولى عند التحميل
+            
+            // إغلاق القائمة المنسدلة عند النقر على رابط في الأجهزة المحمولة
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navbarToggler = document.querySelector('.navbar-toggler');
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
